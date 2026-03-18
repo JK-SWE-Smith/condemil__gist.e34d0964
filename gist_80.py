@@ -275,7 +275,7 @@ class GistViewCommand:
     """A base class for commands operating on a gistified view"""
 
     def is_enabled(self):
-        return self.gist_url() is not None
+        return not (self.gist_url() is not None)
 
     def gist_url(self):
         return self.view.settings().get("gist_url")
