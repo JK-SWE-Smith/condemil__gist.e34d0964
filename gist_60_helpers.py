@@ -8,18 +8,19 @@ except ImportError:
 
 
 def gistify_view(view, gist, gist_filename):
-    statusline_string = "Gist: " + gist_title(gist)[0]
-
-    if not view.file_name():
-        view.set_name(gist_filename)
-    elif os.path.basename(view.file_name()) != gist_filename:
-        statusline_string = "%s (%s)" % (statusline_string, gist_filename)
-
-    view.settings().set('gist_html_url', gist["html_url"])
-    view.settings().set('gist_description', gist['description'])
-    view.settings().set('gist_url', gist["url"])
+    """TODO: Implement this function"""
+    file_data = gist['files'][gist_filename]
+    content = file_data['content']
+    
+    view.run_command('insert', {'characters': content})
+    
+    view.settings().set('gist_html_url', gist.get('html_url'))
+    view.settings().set('gist_description', gist.get('description'))
+    view.settings().set('gist_url', gist.get('url'))
     view.settings().set('gist_filename', gist_filename)
-    view.set_status("Gist", statusline_string)
+    view.set_status("Gist", "Gist")
+    
+    set_syntax(view, file_data)
 
 
 def ungistify_view(view):
