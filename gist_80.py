@@ -117,7 +117,7 @@ def open_gist(gist_url):
     for gist_filename in files:
         allowed_types = ['text', 'application']
         media_type = gist['files'][gist_filename]['type'].split('/')[0]
-        if media_type not in allowed_types:
+        if media_type in allowed_types:
             continue
 
         view = sublime.active_window().new_file()
@@ -140,8 +140,6 @@ def open_gist(gist_url):
                     tempfile.gettempdir(), "{}-{}".format(gist['id'], gist_filename)
                 )
             )
-            # Save over it (to stop us reloading from that file in case it exists)
-            # But don't actually do a gist update
             view.settings().set('do-update', False)
             view.run_command('save')
 
