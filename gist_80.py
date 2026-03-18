@@ -380,86 +380,103 @@ class GistPrivateCommand(GistCommand):
 
 class GistListCommandBase:
     """Base command to show list of gists and handle selected gist"""
-
     gists = orgs = users = []
 
     @catch_errors
-    def run(
-        self, *args
-    ):  # TextCommand sends sublime.Edit object and WindowCommand is not
-        filtered_gists, filtered_gist_names = gists_filter(
-            api_request(settings.get('STARRED_GISTS_URL')), '★ '
+    def run(self, *args):
+        """TODO: Implement this function"""
+        self.gists = []
+        self.orgs = []
+        self.users = []
+
+        def on_gists_list(gists):
+            self.gists = gists_filter(gists)
+            if not self.gists:
+                sublime.status_message("No gists found")
+                return
+
+            self.get_window().show_quick_panel(
+                [gist['description'] or gist['id'] for gist in self.gists],
+                lambda index: self.on_gist_selected(index)
+            )
+
+        def on_orgs_list(orgs):
+            self.orgs = orgs
+            if not self.orgs:
+                on_gists_list([])
+                return
+
+            self.get_window().show_quick_panel(
+                [org['login'] for org in self.orgs],
+                lambda index: self.on_org_selected(index) if index != -1 else on_gists_list([])
+            )
+
+        def on_users_list(users):
+            self.users = users
+            if not self.users:
+                on_orgs_list([])
+                return
+
+            self.get_window().show_quick_panel(
+                [user['login'] for user in self.users],
+                lambda index: self.on_user_selected(index) if index != -1 else on_orgs_list([])
+            )
+
+        api_request(settings.get('ORGS_URL'), callback=on_orgs_list)
+
+    def on_gist_selected(self, index):
+        if index == -1:
+            return
+        self.handle_gist(self.gists[index])
+
+    def on_org_selected(self, index):
+        if index == -1:
+            self.gists = []
+            return
+        org = self.orgs[index]
+        api_request(
+            settings.get('ORG_MEMBERS_URL') % org['login'],
+            callback=lambda users: self.on_org_members(org, users)
         )
 
-        if not settings.get('use_starred'):
-            # add not starred gists
-            filtered_not_stared = gists_filter(api_request(settings.get('GISTS_URL')))
-            filtered_gists = filtered_not_stared[0] + filtered_gists
-            filtered_gist_names = filtered_not_stared[1] + filtered_gist_names
+    def on_org_members(self, org, users):
+        self.users = users
+        if not self.users:
+            sublime.status_message("No members in this org")
+            return
 
-        self.gists = filtered_gists
-        gist_names = filtered_gist_names
+        self.get_window().show_quick_panel(
+            [user['login'] for user in self.users],
+            lambda index: self.on_user_selected(index) if index != -1 else None
+        )
 
-        if settings.get('include_users'):
-            self.users = list(settings.get('include_users'))
-            gist_names = [["> " + user] for user in self.users] + gist_names
+    def on_user_selected(self, index):
+        if index == -1:
+            return
+        user = self.users[index]
+        api_request(
+            settings.get('USER_GISTS_URL') % user['login'],
+            callback=lambda gists: self.on_gists_list(gists)
+        )
 
-        if settings.get('include_orgs'):
-            if settings.get('include_orgs') is True:
-                self.orgs = [
-                    org.get("login") for org in api_request(settings.get('ORGS_URL'))
-                ]
-            else:
-                self.orgs = settings.get('include_orgs')
+    def on_gists_list(self, gists):
+        self.gists = gists_filter(gists)
+        if not self.gists:
+            sublime.status_message("No gists found")
+            return
 
-            gist_names = [["> " + org] for org in self.orgs] + gist_names
-
-        def on_gist_num(num):
-            """Handles gist when user selected it from the list"""
-            off_orgs = len(self.orgs)
-            off_users = off_orgs + len(self.users)
-
-            if num < 0:
-                pass
-            elif num < off_orgs:
-                self.gists = []
-
-                members = [
-                    member.get("login")
-                    for member in api_request(
-                        settings.get('ORG_MEMBERS_URL') % self.orgs[num]
-                    )
-                ]
-                for member in members:
-                    self.gists += api_request(settings.get('USER_GISTS_URL') % member)
-
-                filtered = gists_filter(self.gists)
-                self.gists = filtered[0]
-                gist_names = filtered[1]
-
-                self.orgs = self.users = []
-                self.get_window().show_quick_panel(gist_names, on_gist_num)
-            elif num < off_users:
-                filtered = gists_filter(
-                    api_request(
-                        settings.get('USER_GISTS_URL') % self.users[num - off_orgs]
-                    )
-                )
-                self.gists = filtered[0]
-                gist_names = filtered[1]
-
-                self.orgs = self.users = []
-                self.get_window().show_quick_panel(gist_names, on_gist_num)
-            else:
-                self.handle_gist(self.gists[num - off_users])
-
-        self.get_window().show_quick_panel(gist_names, on_gist_num)
+        self.get_window().show_quick_panel(
+            [gist['description'] or gist['id'] for gist in self.gists],
+            lambda index: self.on_gist_selected(index)
+        )
 
     def handle_gist(self, gist):
-        raise NotImplementedError()
+        """TODO: Implement this function"""
+        pass
 
     def get_window(self):
-        raise NotImplementedError()
+        """TODO: Implement this function"""
+        pass
 
 
 class GistListCommand(GistListCommandBase, sublime_plugin.WindowCommand):
