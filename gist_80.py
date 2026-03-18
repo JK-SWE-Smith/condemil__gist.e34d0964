@@ -29,7 +29,6 @@ settings = None
 def plugin_loaded():
     global settings
     settings = sublime.load_settings('Gist.sublime-settings')
-    settings.add_on_change('reload', set_settings)
     set_settings()
 
 
