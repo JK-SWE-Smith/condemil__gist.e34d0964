@@ -15,20 +15,20 @@ caption = "GitHub URL:"
 
 
 def gitio(req_url):
-    data = urlencode({"url": req_url}).encode()
+    """TODO: Implement this function"""
+    data = urlencode({"url": req_url}).encode("utf-8")
+    req = urllib.request.Request(gitio_url, data=data, method="POST")
 
     try:
-        with contextlib.closing(urlopen(gitio_url, data)) as response:
-            body = response.read().decode()
-            if response.status == 200:
-                return None, "https://git.io/{}".format(body)
-
-            return body, None
+        with urlopen(req) as response:
+            short_url = response.headers.get("Location")
+            if short_url:
+                return (None, short_url)
+            return ("Failed to get short URL", None)
     except HTTPError as e:
-        with contextlib.closing(e):
-            return e.read().decode(), None
-    except URLError:
-        return "Gist: Error contacting git.io", None
+        return (f"HTTP Error: {e.code} {e.reason}", None)
+    except URLError as e:
+        return (f"URL Error: {e.reason}", None)
 
 
 class GitioCommand(sublime_plugin.TextCommand):
