@@ -421,37 +421,6 @@ class GistListCommandBase:
 
             if num < 0:
                 pass
-            elif num < off_orgs:
-                self.gists = []
-
-                members = [
-                    member.get("login")
-                    for member in api_request(
-                        settings.get('ORG_MEMBERS_URL') % self.orgs[num]
-                    )
-                ]
-                for member in members:
-                    self.gists += api_request(settings.get('USER_GISTS_URL') % member)
-
-                filtered = gists_filter(self.gists)
-                self.gists = filtered[0]
-                gist_names = filtered[1]
-
-                self.orgs = self.users = []
-                self.get_window().show_quick_panel(gist_names, on_gist_num)
-            elif num < off_users:
-                filtered = gists_filter(
-                    api_request(
-                        settings.get('USER_GISTS_URL') % self.users[num - off_orgs]
-                    )
-                )
-                self.gists = filtered[0]
-                gist_names = filtered[1]
-
-                self.orgs = self.users = []
-                self.get_window().show_quick_panel(gist_names, on_gist_num)
-            else:
-                self.handle_gist(self.gists[num - off_users])
 
         self.get_window().show_quick_panel(gist_names, on_gist_num)
 
