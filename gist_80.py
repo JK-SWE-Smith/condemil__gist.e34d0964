@@ -456,7 +456,7 @@ class GistListCommandBase:
         self.get_window().show_quick_panel(gist_names, on_gist_num)
 
     def handle_gist(self, gist):
-        raise NotImplementedError()
+        return NotImplemented
 
     def get_window(self):
         raise NotImplementedError()
