@@ -204,70 +204,19 @@ class GistCommand(sublime_plugin.TextCommand):
 
     @catch_errors
     def run(self, edit):
-        regions = [region for region in self.view.sel() if not region.empty()]
+        """Creates a gist from the current view"""
+        text = self.view.substr(sublime.Region(0, self.view.size()))
+        filename = os.path.basename(self.view.file_name()) if self.view.file_name() else ''
 
-        if not regions:
-            regions = [sublime.Region(0, self.view.size())]
-            gistify = True
-        else:
-            gistify = False
+        def on_description(description):
+            if description:
+                files = {filename: text} if filename else {'untitled': text}
+                gist = create_gist(self.public, description, files)
+                if gist:
+                    open_gist(gist['url'])
 
-        region_data = [self.view.substr(region) for region in regions]
-
-        window = self.view.window()
-
-        def on_gist_description(description):
-            filename = os.path.basename(
-                self.view.file_name() if self.view.file_name() else ''
-            )
-
-            @catch_errors
-            def on_gist_filename(filename):
-                # We need to figure out the filenames. Right now, the following logic is used:
-                #   If there's only 1 selection, just pass whatever the user typed to Github.
-                #       It'll rename empty files for us.
-                #   If there are multiple selections and user entered a filename, rename the files from foo.js to
-                #       foo (1).js, foo (2).js, etc.
-                #   If there are multiple selections and user didn't enter anything, post the files as
-                #       $SyntaxName 1, $SyntaxName 2, etc.
-                if len(region_data) == 1:
-                    gist_data = {filename: region_data[0]}
-                else:
-                    if filename:
-                        (namepart, extpart) = os.path.splitext(filename)
-                        make_filename = lambda num: "%s (%d)%s" % (
-                            namepart,
-                            num,
-                            extpart,
-                        )
-                    else:
-                        syntax_name, _ = os.path.splitext(
-                            os.path.basename(self.view.settings().get('syntax'))
-                        )
-                        make_filename = lambda num: "%s %d" % (syntax_name, num)
-                    gist_data = dict(
-                        (make_filename(idx), data)
-                        for idx, data in enumerate(region_data, 1)
-                    )
-
-                gist = create_gist(self.public, description, gist_data)
-
-                if not gist:
-                    return
-
-                gist_html_url = gist['html_url']
-                sublime.set_clipboard(gist_html_url)
-                sublime.status_message("%s Gist: %s" % (self.mode(), gist_html_url))
-
-                if gistify:
-                    gistify_view(self.view, gist, list(gist['files'].keys())[0])
-
-            window.show_input_panel(
-                'Gist File Name: (optional):', filename, on_gist_filename, None, None
-            )
-
-        window.show_input_panel(
-            "Gist Description (optional):", '', on_gist_description, None, None
+        self.view.window().show_input_panel(
+            'Gist Description:', '', on_description, None, None
         )
 
 
