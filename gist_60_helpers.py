@@ -95,9 +95,6 @@ def set_syntax(view, file_data):
 
     language = file_data['language']
 
-    if language is None:
-        return
-
     if language == 'C':
         new_syntax = os.path.join('C++', "{0}.tmLanguage".format(language))
     else:
