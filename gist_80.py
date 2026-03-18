@@ -284,7 +284,7 @@ class GistViewCommand:
         return self.view.settings().get("gist_html_url")
 
     def gist_filename(self):
-        return self.view.settings().get("gist_filename")
+        return self.view.settings().get("gist_filenames")
 
     def gist_description(self):
         return self.view.settings().get("gist_description")
