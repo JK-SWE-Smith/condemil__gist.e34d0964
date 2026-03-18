@@ -17,19 +17,6 @@ caption = "GitHub URL:"
 def gitio(req_url):
     data = urlencode({"url": req_url}).encode()
 
-    try:
-        with contextlib.closing(urlopen(gitio_url, data)) as response:
-            body = response.read().decode()
-            if response.status == 200:
-                return None, "https://git.io/{}".format(body)
-
-            return body, None
-    except HTTPError as e:
-        with contextlib.closing(e):
-            return e.read().decode(), None
-    except URLError:
-        return "Gist: Error contacting git.io", None
-
 
 class GitioCommand(sublime_plugin.TextCommand):
     def run(self, edit):
@@ -37,7 +24,7 @@ class GitioCommand(sublime_plugin.TextCommand):
 
     def on_done(self, req_url):
         err, short_url = gitio(req_url)
-        if err:
+        if short_url:
             sublime.error_message(err)
             self.view.window().show_input_panel(
                 caption, req_url, self.on_done, None, None
