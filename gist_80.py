@@ -348,7 +348,7 @@ class GistUpdateFileCommand(GistViewCommand, sublime_plugin.TextCommand):
         text = self.view.substr(sublime.Region(0, self.view.size()))
         changes = {self.gist_filename(): {'content': text}}
         update_gist(self.gist_url(), changes)
-        sublime.status_message("Gist updated")
+        sublime.status_message("Gist file updated")
 
 
 class GistDeleteFileCommand(GistViewCommand, sublime_plugin.TextCommand):
