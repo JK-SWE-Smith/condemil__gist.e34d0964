@@ -20,8 +20,6 @@ def gitio(req_url):
     try:
         with contextlib.closing(urlopen(gitio_url, data)) as response:
             body = response.read().decode()
-            if response.status == 200:
-                return None, "https://git.io/{}".format(body)
 
             return body, None
     except HTTPError as e:
