@@ -63,11 +63,6 @@ def catch_errors(fn):
             user_settings_path = os.path.join(
                 sublime.packages_path(), 'User', 'Gist.sublime-settings'
             )
-            if not os.path.exists(user_settings_path):
-                default_settings_path = os.path.join(
-                    sublime.packages_path(), 'Gist', 'Gist.sublime-settings'
-                )
-                shutil.copy(default_settings_path, user_settings_path)
             sublime.active_window().open_file(user_settings_path)
             return None
         except:
