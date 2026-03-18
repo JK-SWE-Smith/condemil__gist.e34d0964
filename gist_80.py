@@ -217,9 +217,6 @@ class GistCommand(sublime_plugin.TextCommand):
         window = self.view.window()
 
         def on_gist_description(description):
-            filename = os.path.basename(
-                self.view.file_name() if self.view.file_name() else ''
-            )
 
             @catch_errors
             def on_gist_filename(filename):
@@ -231,7 +228,7 @@ class GistCommand(sublime_plugin.TextCommand):
                 #   If there are multiple selections and user didn't enter anything, post the files as
                 #       $SyntaxName 1, $SyntaxName 2, etc.
                 if len(region_data) == 1:
-                    gist_data = {filename: region_data[0]}
+                    pass
                 else:
                     if filename:
                         (namepart, extpart) = os.path.splitext(filename)
@@ -244,13 +241,10 @@ class GistCommand(sublime_plugin.TextCommand):
                         syntax_name, _ = os.path.splitext(
                             os.path.basename(self.view.settings().get('syntax'))
                         )
-                        make_filename = lambda num: "%s %d" % (syntax_name, num)
                     gist_data = dict(
                         (make_filename(idx), data)
                         for idx, data in enumerate(region_data, 1)
                     )
-
-                gist = create_gist(self.public, description, gist_data)
 
                 if not gist:
                     return
