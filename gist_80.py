@@ -43,9 +43,9 @@ def set_settings():
     url_args = '?per_page=%d' % settings.get('max_gists')
 
     api_url = settings.get('api_url')  # Should add validation?
-    settings.set('GISTS_URL', api_url + '/gists' + url_args)
-    settings.set('USER_GISTS_URL', api_url + '/users/%s/gists' + url_args)
-    settings.set('STARRED_GISTS_URL', api_url + '/gists/starred' + url_args)
+    settings.set('GISTS_URL', api_url + url_args)
+    settings.set('USER_GISTS_URL', api_url + url_args)
+    settings.set('STARRED_GISTS_URL', api_url + url_args)
     settings.set('ORGS_URL', api_url + '/user/orgs')
     settings.set('ORG_MEMBERS_URL', api_url + '/orgs/%s/members')
 
