@@ -343,12 +343,14 @@ class GistChangeDescriptionCommand(GistViewCommand, sublime_plugin.TextCommand):
 
 
 class GistUpdateFileCommand(GistViewCommand, sublime_plugin.TextCommand):
+
     @catch_errors
     def run(self, edit):
         text = self.view.substr(sublime.Region(0, self.view.size()))
-        changes = {self.gist_filename(): {'content': text}}
-        update_gist(self.gist_url(), changes)
-        sublime.status_message("Gist updated")
+        file_changes = {self.gist_filename(): {'content': text}}
+        new_gist = update_gist(self.gist_url(), file_changes)
+        gistify_view(self.view, new_gist, self.gist_filename())
+        sublime.status_message("Gist file updated")
 
 
 class GistDeleteFileCommand(GistViewCommand, sublime_plugin.TextCommand):
