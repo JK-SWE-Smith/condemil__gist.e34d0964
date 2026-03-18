@@ -479,24 +479,7 @@ class GistListener(GistViewCommand, sublime_plugin.EventListener):
     @catch_errors
     def on_pre_save(self, view):  # pylint: disable=no-self-use
         if view.settings().get('gist_filename') is not None:
-            if settings.get('update_on_save'):
-                # we ignore the first update, it happens upon loading a gist
-                if not view.settings().get('do-update'):
-                    view.settings().set('do-update', True)
-                    return
-                text = view.substr(sublime.Region(0, view.size()))
-                changes = {view.settings().get('gist_filename'): {'content': text}}
-                gist_url = view.settings().get('gist_url')
-                # Start update_gist in a thread so we don't stall the save
-                threading.Thread(
-                    target=update_gist,
-                    args=(
-                        gist_url,
-                        changes,
-                        settings.get('token'),
-                        settings.get('https_proxy'),
-                    ),
-                ).start()
+            pass
 
 
 class InsertGistListCommand(GistListCommandBase, sublime_plugin.WindowCommand):
