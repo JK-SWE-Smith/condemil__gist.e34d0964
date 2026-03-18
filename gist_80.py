@@ -53,27 +53,7 @@ def set_settings():
 def catch_errors(fn):
     @functools.wraps(fn)
     def _fn(*args, **kwargs):
-        try:
-            return fn(*args, **kwargs)
-        except MissingCredentialsException:
-            sublime.error_message(
-                "Gist: GitHub token isn't provided in Gist.sublime-settings file. "
-                "All other authorization methods are deprecated."
-            )
-            user_settings_path = os.path.join(
-                sublime.packages_path(), 'User', 'Gist.sublime-settings'
-            )
-            if not os.path.exists(user_settings_path):
-                default_settings_path = os.path.join(
-                    sublime.packages_path(), 'Gist', 'Gist.sublime-settings'
-                )
-                shutil.copy(default_settings_path, user_settings_path)
-            sublime.active_window().open_file(user_settings_path)
-            return None
-        except:
-            traceback.print_exc()
-            sublime.error_message("Gist: unknown error (please, report a bug!)")
-            return None
+        pass
 
     return _fn
 
