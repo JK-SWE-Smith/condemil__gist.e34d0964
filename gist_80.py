@@ -477,26 +477,29 @@ class GistListener(GistViewCommand, sublime_plugin.EventListener):
     """Updates the gist during file save without showing filename dialog"""
 
     @catch_errors
-    def on_pre_save(self, view):  # pylint: disable=no-self-use
-        if view.settings().get('gist_filename') is not None:
-            if settings.get('update_on_save'):
-                # we ignore the first update, it happens upon loading a gist
-                if not view.settings().get('do-update'):
-                    view.settings().set('do-update', True)
-                    return
-                text = view.substr(sublime.Region(0, view.size()))
-                changes = {view.settings().get('gist_filename'): {'content': text}}
-                gist_url = view.settings().get('gist_url')
-                # Start update_gist in a thread so we don't stall the save
-                threading.Thread(
-                    target=update_gist,
-                    args=(
-                        gist_url,
-                        changes,
-                        settings.get('token'),
-                        settings.get('https_proxy'),
-                    ),
-                ).start()
+    def on_pre_save(self, view):
+        """TODO: Implement this function"""
+        # Check if this is a gistified view
+        gist_url = self.gist_url()
+        if not gist_url:
+            return
+
+        # Check if update_on_save is enabled
+        if not settings.get('update_on_save'):
+            return
+
+        # Check if do-update is not False (to prevent infinite loops)
+        if view.settings().get('do-update') is False:
+            return
+
+        # Get the filename and content
+        gist_filename = self.gist_filename()
+        text = view.substr(sublime.Region(0, view.size()))
+
+        # Update the gist
+        changes = {gist_filename: {'content': text}}
+        update_gist(gist_url, changes)
+        sublime.status_message("Gist updated")
 
 
 class InsertGistListCommand(GistListCommandBase, sublime_plugin.WindowCommand):
