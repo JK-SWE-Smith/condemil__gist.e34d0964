@@ -477,26 +477,18 @@ class GistListener(GistViewCommand, sublime_plugin.EventListener):
     """Updates the gist during file save without showing filename dialog"""
 
     @catch_errors
-    def on_pre_save(self, view):  # pylint: disable=no-self-use
-        if view.settings().get('gist_filename') is not None:
-            if settings.get('update_on_save'):
-                # we ignore the first update, it happens upon loading a gist
-                if not view.settings().get('do-update'):
-                    view.settings().set('do-update', True)
-                    return
-                text = view.substr(sublime.Region(0, view.size()))
-                changes = {view.settings().get('gist_filename'): {'content': text}}
-                gist_url = view.settings().get('gist_url')
-                # Start update_gist in a thread so we don't stall the save
-                threading.Thread(
-                    target=update_gist,
-                    args=(
-                        gist_url,
-                        changes,
-                        settings.get('token'),
-                        settings.get('https_proxy'),
-                    ),
-                ).start()
+    def on_pre_save(self, view):
+        """Updates the gist during file save without showing filename dialog"""
+        if self.gist_url() is None:
+            return
+
+        if view.settings().get('do-update') is False:
+            return
+
+        text = view.substr(sublime.Region(0, view.size()))
+        changes = {self.gist_filename(): {'content': text}}
+        update_gist(self.gist_url(), changes)
+        sublime.status_message("Gist updated")
 
 
 class InsertGistListCommand(GistListCommandBase, sublime_plugin.WindowCommand):
