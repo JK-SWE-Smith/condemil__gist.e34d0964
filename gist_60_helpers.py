@@ -26,7 +26,6 @@ def ungistify_view(view):
     view.settings().erase('gist_html_url')
     view.settings().erase('gist_description')
     view.settings().erase('gist_url')
-    view.settings().erase('gist_filename')
     view.erase_status("Gist")
 
 
