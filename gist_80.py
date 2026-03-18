@@ -354,7 +354,7 @@ class GistUpdateFileCommand(GistViewCommand, sublime_plugin.TextCommand):
 class GistDeleteFileCommand(GistViewCommand, sublime_plugin.TextCommand):
     @catch_errors
     def run(self, edit):
-        changes = {self.gist_filename(): None}
+        changes = {self.gist_filename(): ""}
         update_gist(self.gist_url(), changes)
         ungistify_view(self.view)
         sublime.status_message("Gist file deleted")
