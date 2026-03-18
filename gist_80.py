@@ -287,7 +287,8 @@ class GistViewCommand:
         return self.view.settings().get("gist_filename")
 
     def gist_description(self):
-        return self.view.settings().get("gist_description")
+        """TODO: Implement this function"""
+        pass
 
 
 class GistCopyUrl(GistViewCommand, sublime_plugin.TextCommand):
