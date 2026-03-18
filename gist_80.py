@@ -112,40 +112,30 @@ def update_gist(
 
 def open_gist(gist_url):
     gist = api_request(gist_url)
+    gist_html_url = gist['html_url']
+    gist_description = gist.get('description', '')
     files = sorted(gist['files'].keys())
 
-    for gist_filename in files:
-        allowed_types = ['text', 'application']
-        media_type = gist['files'][gist_filename]['type'].split('/')[0]
-        if media_type not in allowed_types:
-            continue
+    window = sublime.active_window()
 
-        view = sublime.active_window().new_file()
+    for filename in files:
+        # Create a new view/tab
+        view = window.new_file()
 
-        gistify_view(view, gist, gist_filename)
+        # Get the content
+        content = gist['files'][filename]['content']
 
-        view.run_command(
-            'append',
-            {
-                'characters': gist['files'][gist_filename]['content'],
-            },
-        )
+        # Insert the content
+        view.run_command('insert', {'characters': content})
 
-        if settings.get('supress_save_dialog'):
-            view.set_scratch(True)
+        # Set gist-related settings
+        view.settings().set('gist_url', gist_url)
+        view.settings().set('gist_html_url', gist_html_url)
+        view.settings().set('gist_filename', filename)
+        view.settings().set('gist_description', gist_description)
 
-        if settings.get('update_on_save'):
-            view.retarget(
-                os.path.join(
-                    tempfile.gettempdir(), "{}-{}".format(gist['id'], gist_filename)
-                )
-            )
-            # Save over it (to stop us reloading from that file in case it exists)
-            # But don't actually do a gist update
-            view.settings().set('do-update', False)
-            view.run_command('save')
-
-        set_syntax(view, gist['files'][gist_filename])
+        # Set the syntax based on the file extension
+        set_syntax(filename, view)
 
 
 def insert_gist(gist_url):
