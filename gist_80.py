@@ -361,14 +361,12 @@ class GistDeleteFileCommand(GistViewCommand, sublime_plugin.TextCommand):
 
 
 class GistDeleteCommand(GistViewCommand, sublime_plugin.TextCommand):
+
     @catch_errors
     def run(self, edit):
-        gist_url = self.gist_url()
-        api_request(gist_url, method='DELETE')
-        for window in sublime.windows():
-            for view in window.views():
-                if view.settings().get("gist_url") == gist_url:
-                    ungistify_view(view)
+        """TODO: Implement this function"""
+        api_request(self.gist_url(), method="DELETE")
+        ungistify_view(self.view)
         sublime.status_message("Gist deleted")
 
 
