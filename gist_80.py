@@ -387,21 +387,16 @@ class GistListCommandBase:
     def run(
         self, *args
     ):  # TextCommand sends sublime.Edit object and WindowCommand is not
-        filtered_gists, filtered_gist_names = gists_filter(
-            api_request(settings.get('STARRED_GISTS_URL')), '★ '
-        )
 
         if not settings.get('use_starred'):
             # add not starred gists
             filtered_not_stared = gists_filter(api_request(settings.get('GISTS_URL')))
-            filtered_gists = filtered_not_stared[0] + filtered_gists
             filtered_gist_names = filtered_not_stared[1] + filtered_gist_names
 
         self.gists = filtered_gists
         gist_names = filtered_gist_names
 
         if settings.get('include_users'):
-            self.users = list(settings.get('include_users'))
             gist_names = [["> " + user] for user in self.users] + gist_names
 
         if settings.get('include_orgs'):
@@ -410,19 +405,15 @@ class GistListCommandBase:
                     org.get("login") for org in api_request(settings.get('ORGS_URL'))
                 ]
             else:
-                self.orgs = settings.get('include_orgs')
-
-            gist_names = [["> " + org] for org in self.orgs] + gist_names
+                pass
 
         def on_gist_num(num):
             """Handles gist when user selected it from the list"""
-            off_orgs = len(self.orgs)
             off_users = off_orgs + len(self.users)
 
             if num < 0:
                 pass
             elif num < off_orgs:
-                self.gists = []
 
                 members = [
                     member.get("login")
