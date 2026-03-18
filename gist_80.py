@@ -525,8 +525,8 @@ class GistAddFileCommand(GistListCommandBase, sublime_plugin.TextCommand):
     """Adds file to existing gist"""
 
     def is_enabled(self):
-        # enable menu item only when file is not added to any gist yet (not a gistified view)
-        return self.view.settings().get('gist_url') is None
+        """TODO: Implement this function"""
+        return self.view.size() > 0
 
     def handle_gist(self, gist):
         @catch_errors
