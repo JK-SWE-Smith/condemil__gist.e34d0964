@@ -94,20 +94,34 @@ def create_gist(public, description, files):
     return gist
 
 
-def update_gist(
-    gist_url, file_changes, auth_token=None, https_proxy=None, new_description=None
-):
-    request = {'files': file_changes}
+def update_gist(gist_url, file_changes, auth_token=None, https_proxy=None,
+    new_description=None):
+    """Update a gist with the given file changes and optional new description."""
+    files = {}
+    
+    for filename, change in file_changes.items():
+        if change is None:
+            # Delete file
+            files[filename] = None
+        elif isinstance(change, dict):
+            # Update or rename file
+            file_data = {}
+            if 'content' in change:
+                file_data['content'] = change['content']
+            if 'filename' in change:
+                file_data['filename'] = change['filename']
+            files[filename] = file_data
+    
+    data = {}
+    if files:
+        data['files'] = files
     if new_description is not None:
-        request['description'] = new_description
-    data = json.dumps(request)
-    result = api_request(
-        gist_url, data, token=auth_token, https_proxy=https_proxy, method="PATCH"
-    )
-
-    sublime.status_message("Gist updated")
-
-    return result
+        data['description'] = new_description
+    
+    if not data:
+        return None
+    
+    return api_request(gist_url, json.dumps(data), auth_token=https_proxy, method='PATCH')
 
 
 def open_gist(gist_url):
