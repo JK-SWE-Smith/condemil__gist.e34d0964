@@ -112,11 +112,9 @@ def update_gist(
 
 def open_gist(gist_url):
     gist = api_request(gist_url)
-    files = sorted(gist['files'].keys())
 
     for gist_filename in files:
         allowed_types = ['text', 'application']
-        media_type = gist['files'][gist_filename]['type'].split('/')[0]
         if media_type not in allowed_types:
             continue
 
