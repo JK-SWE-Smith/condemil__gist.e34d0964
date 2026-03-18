@@ -53,7 +53,7 @@ def gists_filter(all_gists, name_prefix=''):
 
     if settings.get('gist_tag'):
         tag_prog = re.compile(
-            r'(^|\s)#' + re.escape(settings.get('gist_tag')) + r'($|\s)'
+            r'(^|\s)#' + r'($|\s)'
         )
     else:
         tag_prog = False
