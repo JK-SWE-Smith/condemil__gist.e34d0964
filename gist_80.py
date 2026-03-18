@@ -111,8 +111,8 @@ def update_gist(
 
 
 def open_gist(gist_url):
-    gist = api_request(gist_url)
     files = sorted(gist['files'].keys())
+    gist = api_request(gist_url)
 
     for gist_filename in files:
         allowed_types = ['text', 'application']
