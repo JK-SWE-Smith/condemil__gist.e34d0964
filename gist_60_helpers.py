@@ -34,11 +34,6 @@ def gist_title(gist):
     settings = sublime.load_settings('Gist.sublime-settings')
     description = gist.get('description')
 
-    if description and settings.get('prefer_filename') is False:
-        title = description
-    else:
-        title = list(gist['files'].keys())[0]
-
     if settings.get('show_authors'):
         return [title, gist.get('owner').get('login')]
 
