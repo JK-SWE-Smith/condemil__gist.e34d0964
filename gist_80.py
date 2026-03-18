@@ -456,7 +456,8 @@ class GistListCommandBase:
         self.get_window().show_quick_panel(gist_names, on_gist_num)
 
     def handle_gist(self, gist):
-        raise NotImplementedError()
+        """TODO: Implement this function"""
+        open_gist(gist['url'])
 
     def get_window(self):
         raise NotImplementedError()
