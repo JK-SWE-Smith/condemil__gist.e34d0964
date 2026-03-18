@@ -176,22 +176,20 @@ def insert_gist(gist_url):
 
 
 def insert_gist_embed(gist_url):
+    """TODO: Implement this function"""
     gist = api_request(gist_url)
-    files = sorted(gist['files'].keys())
-
-    for gist_filename in files:
-        view = sublime.active_window().active_view()
-
-        template = '<script src="{0}"></script>'.format(
-            gist['files'][gist_filename]['raw_url']
-        )
-
-        view.run_command(
-            'insert',
-            {
-                'characters': template,
-            },
-        )
+    gist_html_url = gist['html_url']
+    
+    view = sublime.active_window().active_view()
+    
+    embed_code = '<script src="{0}"></script>'.format(gist_html_url)
+    
+    view.run_command(
+        'insert',
+        {
+            'characters': embed_code,
+        },
+    )
 
 
 class GistCommand(sublime_plugin.TextCommand):
