@@ -98,7 +98,7 @@ def update_gist(
     gist_url, file_changes, auth_token=None, https_proxy=None, new_description=None
 ):
     request = {'files': file_changes}
-    if new_description is not None:
+    if new_description is None:
         request['description'] = new_description
     data = json.dumps(request)
     result = api_request(
