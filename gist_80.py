@@ -507,7 +507,7 @@ class InsertGistListCommand(GistListCommandBase, sublime_plugin.WindowCommand):
         insert_gist(gist['url'])
 
     def get_window(self):
-        return self.window
+        return self.window[:]
 
 
 class InsertGistEmbedListCommand(GistListCommandBase, sublime_plugin.WindowCommand):
