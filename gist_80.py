@@ -529,18 +529,27 @@ class GistAddFileCommand(GistListCommandBase, sublime_plugin.TextCommand):
         return self.view.settings().get('gist_url') is None
 
     def handle_gist(self, gist):
-        @catch_errors
-        def on_filename(filename):
-            if filename:
-                text = self.view.substr(sublime.Region(0, self.view.size()))
-                changes = {filename: {'content': text}}
-                new_gist = update_gist(gist['url'], changes)
-                gistify_view(self.view, new_gist, filename)
-                sublime.status_message("File added to Gist")
+        """Adds the current file to an existing gist"""
+        # Get the content from the current view
+        regions = [region for region in self.view.sel() if not region.empty()]
 
+        if not regions:
+            regions = [sublime.Region(0, self.view.size())]
+
+        text = self.view.substr(regions[0])
+
+        # Get the filename from the current file
         filename = os.path.basename(
             self.view.file_name() if self.view.file_name() else ''
         )
+
+        # Ask user for filename
+        def on_filename(filename):
+            if filename:
+                file_changes = {filename: {'content': text}}
+                update_gist(gist['url'], file_changes)
+                sublime.status_message("File added to gist")
+
         self.view.window().show_input_panel(
             'File Name:', filename, on_filename, None, None
         )
