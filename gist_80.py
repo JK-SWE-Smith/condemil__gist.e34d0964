@@ -306,12 +306,27 @@ class GistRenameFileCommand(GistViewCommand, sublime_plugin.TextCommand):
 
         @catch_errors
         def on_filename(filename):
-            if filename and filename != old_filename:
-                text = self.view.substr(sublime.Region(0, self.view.size()))
-                file_changes = {old_filename: {'filename': filename, 'content': text}}
-                new_gist = update_gist(self.gist_url(), file_changes)
+            """TODO: Implement this function"""
+            if filename:
+                gist_url = self.gist_url()
+                old_filename = self.gist_filename()
+        
+                # Get the current content of the file being renamed
+                gist = api_request(gist_url)
+                content = gist['files'][old_filename]['content']
+        
+                # Rename by setting old filename to None and new filename to content
+                file_changes = {
+                    old_filename: None,
+                    filename: {'content': content}
+                }
+        
+                new_gist = update_gist(gist_url, file_changes)
+        
+                # Update the view with the new filename
                 gistify_view(self.view, new_gist, filename)
-                sublime.status_message('Gist file renamed')
+        
+                sublime.status_message("Gist file renamed")
 
         self.view.window().show_input_panel(
             'New File Name:', old_filename, on_filename, None, None
