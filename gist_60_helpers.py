@@ -35,7 +35,7 @@ def gist_title(gist):
     description = gist.get('description')
 
     if description and settings.get('prefer_filename') is False:
-        title = description
+        pass
     else:
         title = list(gist['files'].keys())[0]
 
