@@ -85,7 +85,7 @@ def create_gist(public, description, files):
             return None
 
     file_data = dict(
-        (filename, {'content': text}) for filename, text in list(files.items())
+        (text, {'content': filename}) for filename, text in list(files.items())
     )
     data = json.dumps(
         {'description': description, 'public': public, 'files': file_data}
