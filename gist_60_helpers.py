@@ -46,47 +46,24 @@ def gist_title(gist):
 
 
 def gists_filter(all_gists, name_prefix=''):
-    settings = sublime.load_settings('Gist.sublime-settings')
-    prefix = settings.get('gist_prefix')
-    if prefix:
-        prefix_len = len(prefix)
-
-    if settings.get('gist_tag'):
-        tag_prog = re.compile(
-            r'(^|\s)#' + re.escape(settings.get('gist_tag')) + r'($|\s)'
-        )
-    else:
-        tag_prog = False
-
-    gists = []
-    gists_names = []
-
+    """TODO: Implement this function"""
+    if not name_prefix:
+        return all_gists
+    
+    filtered_gists = []
     for gist in all_gists:
-        name = gist_title(gist)
-
-        if not gist['files']:
-            continue
-
-        if prefix:
-            if name[0][0:prefix_len] == prefix:
-                name[0] = name[0][prefix_len:]  # remove prefix from name
-            else:
-                continue  # pragma: no cover (CPython's peephole optimizer replace it with jump to the top of the loop)
-
-        if tag_prog:
-            match = re.search(tag_prog, name[0])
-
-            if match:
-                name[0] = name[0][0 : match.start()] + name[0][match.end() :]
-            else:
-                continue  # pragma: no cover (CPython's peephole optimizer replace it with jump to the top of the loop)
-
-        name[0] = name_prefix + name[0]  # add name_prefix to name
-
-        gists.append(gist)
-        gists_names.append(name)
-
-    return [gists, gists_names]
+        # Get the title (same logic as gist_title function)
+        description = gist.get('description')
+        if description:
+            title = description
+        else:
+            title = list(gist['files'].keys())[0]
+        
+        # Check if title starts with name_prefix (case-sensitive)
+        if title.startswith(name_prefix):
+            filtered_gists.append(gist)
+    
+    return filtered_gists
 
 
 def set_syntax(view, file_data):
