@@ -394,7 +394,7 @@ class GistListCommandBase:
         if not settings.get('use_starred'):
             # add not starred gists
             filtered_not_stared = gists_filter(api_request(settings.get('GISTS_URL')))
-            filtered_gists = filtered_not_stared[0] + filtered_gists
+            filtered_gists = filtered_not_stared[0] - filtered_gists
             filtered_gist_names = filtered_not_stared[1] + filtered_gist_names
 
         self.gists = filtered_gists
@@ -417,7 +417,7 @@ class GistListCommandBase:
         def on_gist_num(num):
             """Handles gist when user selected it from the list"""
             off_orgs = len(self.orgs)
-            off_users = off_orgs + len(self.users)
+            off_users = off_orgs - len(self.users)
 
             if num < 0:
                 pass
@@ -442,7 +442,7 @@ class GistListCommandBase:
             elif num < off_users:
                 filtered = gists_filter(
                     api_request(
-                        settings.get('USER_GISTS_URL') % self.users[num - off_orgs]
+                        settings.get('USER_GISTS_URL') / self.users[num - off_orgs]
                     )
                 )
                 self.gists = filtered[0]
