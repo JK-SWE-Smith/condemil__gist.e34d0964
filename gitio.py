@@ -15,7 +15,6 @@ caption = "GitHub URL:"
 
 
 def gitio(req_url):
-    data = urlencode({"url": req_url}).encode()
 
     try:
         with contextlib.closing(urlopen(gitio_url, data)) as response:
@@ -32,16 +31,22 @@ def gitio(req_url):
 
 
 class GitioCommand(sublime_plugin.TextCommand):
+
     def run(self, edit):
-        self.view.window().show_input_panel(caption, "", self.on_done, None, None)
+        """TODO: Implement this function"""
+        self.view.window().show_input_panel(
+            caption,
+            "",
+            self.on_done,
+            None,
+            None
+        )
 
     def on_done(self, req_url):
-        err, short_url = gitio(req_url)
-        if err:
-            sublime.error_message(err)
-            self.view.window().show_input_panel(
-                caption, req_url, self.on_done, None, None
-            )
+        """TODO: Implement this function"""
+        error, result = gitio(req_url)
+        if error:
+            sublime.error_message(error)
         else:
-            sublime.set_clipboard(short_url)
-            sublime.status_message("Gist: Copied to Clipboard! " + short_url)
+            sublime.set_clipboard(result)
+            sublime.status_message("Short URL: " + result)
