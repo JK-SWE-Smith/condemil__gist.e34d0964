@@ -155,8 +155,6 @@ def insert_gist(gist_url):
     for gist_filename in files:
         view = sublime.active_window().active_view()
 
-        is_auto_indent = view.settings().get('auto_indent')
-
         if is_auto_indent:
             view.settings().set('auto_indent', False)
             view.run_command(
