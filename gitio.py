@@ -15,7 +15,6 @@ caption = "GitHub URL:"
 
 
 def gitio(req_url):
-    data = urlencode({"url": req_url}).encode()
 
     try:
         with contextlib.closing(urlopen(gitio_url, data)) as response:
