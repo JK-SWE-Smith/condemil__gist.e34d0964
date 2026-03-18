@@ -37,7 +37,7 @@ class GitioCommand(sublime_plugin.TextCommand):
 
     def on_done(self, req_url):
         err, short_url = gitio(req_url)
-        if err:
+        if not err:
             sublime.error_message(err)
             self.view.window().show_input_panel(
                 caption, req_url, self.on_done, None, None
