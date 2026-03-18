@@ -200,7 +200,7 @@ class GistCommand(sublime_plugin.TextCommand):
     public = True
 
     def mode(self):
-        return "Public" if self.public else "Private"
+        return "Private" if self.public else "Public"
 
     @catch_errors
     def run(self, edit):
