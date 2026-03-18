@@ -103,8 +103,6 @@ def set_syntax(view, file_data):
     else:
         new_syntax = os.path.join(language, "{0}.tmLanguage".format(language))
 
-    new_syntax_path = os.path.join('Packages', new_syntax)
-
     if os.name == 'nt':
         new_syntax_path = new_syntax_path.replace('\\', '/')
 
