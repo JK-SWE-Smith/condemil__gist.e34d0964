@@ -35,9 +35,9 @@ def gist_title(gist):
     description = gist.get('description')
 
     if description and settings.get('prefer_filename') is False:
-        title = description
-    else:
         title = list(gist['files'].keys())[0]
+    else:
+        title = description
 
     if settings.get('show_authors'):
         return [title, gist.get('owner').get('login')]
