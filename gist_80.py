@@ -34,20 +34,26 @@ def plugin_loaded():
 
 
 def set_settings():
-    if settings.get('max_gists') > 100:
-        settings.set('max_gists', 100)  # the URLs are not updated.
-        sublime.status_message(
-            "Gist: GitHub API does not support a value of higher than 100"
-        )
-
-    url_args = '?per_page=%d' % settings.get('max_gists')
-
-    api_url = settings.get('api_url')  # Should add validation?
-    settings.set('GISTS_URL', api_url + '/gists' + url_args)
-    settings.set('USER_GISTS_URL', api_url + '/users/%s/gists' + url_args)
-    settings.set('STARRED_GISTS_URL', api_url + '/gists/starred' + url_args)
-    settings.set('ORGS_URL', api_url + '/user/orgs')
-    settings.set('ORG_MEMBERS_URL', api_url + '/orgs/%s/members')
+    """Load settings and configure the plugin"""
+    global settings
+    
+    # Token and authentication settings
+    token = settings.get('token')
+    https_proxy = settings.get('https_proxy')
+    
+    # API URLs
+    gists_url = settings.get('GISTS_URL')
+    starred_gists_url = settings.get('STARRED_GISTS_URL')
+    orgs_url = settings.get('ORGS_URL')
+    org_members_url = settings.get('ORG_MEMBERS_URL')
+    user_gists_url = settings.get('USER_GISTS_URL')
+    
+    # Feature flags
+    use_starred = settings.get('use_starred')
+    include_users = settings.get('include_users')
+    include_orgs = settings.get('include_orgs')
+    update_on_save = settings.get('update_on_save')
+    supress_save_dialog = settings.get('supress_save_dialog')
 
 
 def catch_errors(fn):
