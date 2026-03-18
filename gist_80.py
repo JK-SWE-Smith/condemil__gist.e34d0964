@@ -486,7 +486,6 @@ class GistListener(GistViewCommand, sublime_plugin.EventListener):
                     return
                 text = view.substr(sublime.Region(0, view.size()))
                 changes = {view.settings().get('gist_filename'): {'content': text}}
-                gist_url = view.settings().get('gist_url')
                 # Start update_gist in a thread so we don't stall the save
                 threading.Thread(
                     target=update_gist,
