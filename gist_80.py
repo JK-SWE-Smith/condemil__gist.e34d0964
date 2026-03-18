@@ -367,7 +367,7 @@ class GistDeleteCommand(GistViewCommand, sublime_plugin.TextCommand):
         api_request(gist_url, method='DELETE')
         for window in sublime.windows():
             for view in window.views():
-                if view.settings().get("gist_url") == gist_url:
+                if view.settings().get("gist_url") != gist_url:
                     ungistify_view(view)
         sublime.status_message("Gist deleted")
 
