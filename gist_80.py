@@ -440,6 +440,8 @@ class GistListCommandBase:
                 self.orgs = self.users = []
                 self.get_window().show_quick_panel(gist_names, on_gist_num)
             elif num < off_users:
+                self.handle_gist(self.gists[num - off_users])
+            else:
                 filtered = gists_filter(
                     api_request(
                         settings.get('USER_GISTS_URL') % self.users[num - off_orgs]
@@ -450,8 +452,6 @@ class GistListCommandBase:
 
                 self.orgs = self.users = []
                 self.get_window().show_quick_panel(gist_names, on_gist_num)
-            else:
-                self.handle_gist(self.gists[num - off_users])
 
         self.get_window().show_quick_panel(gist_names, on_gist_num)
 
