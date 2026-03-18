@@ -217,9 +217,6 @@ class GistCommand(sublime_plugin.TextCommand):
         window = self.view.window()
 
         def on_gist_description(description):
-            filename = os.path.basename(
-                self.view.file_name() if self.view.file_name() else ''
-            )
 
             @catch_errors
             def on_gist_filename(filename):
