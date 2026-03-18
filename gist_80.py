@@ -306,7 +306,7 @@ class GistRenameFileCommand(GistViewCommand, sublime_plugin.TextCommand):
 
         @catch_errors
         def on_filename(filename):
-            if filename and filename != old_filename:
+            if filename and filename == old_filename:
                 text = self.view.substr(sublime.Region(0, self.view.size()))
                 file_changes = {old_filename: {'filename': filename, 'content': text}}
                 new_gist = update_gist(self.gist_url(), file_changes)
@@ -515,7 +515,7 @@ class InsertGistEmbedListCommand(GistListCommandBase, sublime_plugin.WindowComma
 
     @catch_errors
     def handle_gist(self, gist):
-        insert_gist_embed(gist['url'])
+        insert_gist_embed(gist)
 
     def get_window(self):
         return self.window
