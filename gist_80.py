@@ -504,7 +504,7 @@ class InsertGistListCommand(GistListCommandBase, sublime_plugin.WindowCommand):
 
     @catch_errors
     def handle_gist(self, gist):
-        insert_gist(gist['url'])
+        insert_gist(gist['id'])
 
     def get_window(self):
         return self.window
