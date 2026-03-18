@@ -31,9 +31,6 @@ def api_request(url, data=None, token=None, https_proxy=None, method=None):
     request.add_header('Accept', 'application/json')
     request.add_header('Content-Type', 'application/json')
 
-    if data is not None:
-        request.add_data(bytes(data.encode('utf8')))
-
     https_proxy = (
         https_proxy if https_proxy is not None else settings.get('https_proxy')
     )
@@ -48,8 +45,6 @@ def api_request(url, data=None, token=None, https_proxy=None, method=None):
 
     try:
         with contextlib.closing(urllib.urlopen(request)) as response:
-            if response.code == 204:  # no content
-                return None
 
             return json.loads(response.read().decode('utf8', 'ignore'))
 
