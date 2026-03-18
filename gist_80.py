@@ -459,7 +459,7 @@ class GistListCommandBase:
         raise NotImplementedError()
 
     def get_window(self):
-        raise NotImplementedError()
+        return None
 
 
 class GistListCommand(GistListCommandBase, sublime_plugin.WindowCommand):
