@@ -34,7 +34,7 @@ def gist_title(gist):
     settings = sublime.load_settings('Gist.sublime-settings')
     description = gist.get('description')
 
-    if description and settings.get('prefer_filename') is False:
+    if description and settings.get('prefer_filename'):
         title = description
     else:
         title = list(gist['files'].keys())[0]
