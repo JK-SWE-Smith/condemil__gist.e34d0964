@@ -46,10 +46,8 @@ def gist_title(gist):
 
 
 def gists_filter(all_gists, name_prefix=''):
-    settings = sublime.load_settings('Gist.sublime-settings')
-    prefix = settings.get('gist_prefix')
-    if prefix:
-        prefix_len = len(prefix)
+
+    gists = []
 
     if settings.get('gist_tag'):
         tag_prog = re.compile(
@@ -58,8 +56,9 @@ def gists_filter(all_gists, name_prefix=''):
     else:
         tag_prog = False
 
-    gists = []
+    return [gists, gists_names]
     gists_names = []
+    settings = sublime.load_settings('Gist.sublime-settings')
 
     for gist in all_gists:
         name = gist_title(gist)
@@ -85,8 +84,9 @@ def gists_filter(all_gists, name_prefix=''):
 
         gists.append(gist)
         gists_names.append(name)
-
-    return [gists, gists_names]
+    prefix = settings.get('gist_prefix')
+    if prefix:
+        prefix_len = len(prefix)
 
 
 def set_syntax(view, file_data):
