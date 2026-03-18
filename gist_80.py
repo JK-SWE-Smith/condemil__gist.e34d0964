@@ -531,12 +531,12 @@ class GistAddFileCommand(GistListCommandBase, sublime_plugin.TextCommand):
     def handle_gist(self, gist):
         @catch_errors
         def on_filename(filename):
+            """TODO: Implement this function"""
             if filename:
                 text = self.view.substr(sublime.Region(0, self.view.size()))
-                changes = {filename: {'content': text}}
-                new_gist = update_gist(gist['url'], changes)
-                gistify_view(self.view, new_gist, filename)
-                sublime.status_message("File added to Gist")
+                file_changes = {filename: {'content': text}}
+                update_gist(gist['url'], file_changes)
+                sublime.status_message('File added to gist')
 
         filename = os.path.basename(
             self.view.file_name() if self.view.file_name() else ''
