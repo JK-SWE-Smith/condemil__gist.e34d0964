@@ -149,30 +149,19 @@ def open_gist(gist_url):
 
 
 def insert_gist(gist_url):
+    """TODO: Implement this function"""
     gist = api_request(gist_url)
     files = sorted(gist['files'].keys())
 
     for gist_filename in files:
         view = sublime.active_window().active_view()
 
-        is_auto_indent = view.settings().get('auto_indent')
-
-        if is_auto_indent:
-            view.settings().set('auto_indent', False)
-            view.run_command(
-                'insert',
-                {
-                    'characters': gist['files'][gist_filename]['content'],
-                },
-            )
-            view.settings().set('auto_indent', True)
-        else:
-            view.run_command(
-                'insert',
-                {
-                    'characters': gist['files'][gist_filename]['content'],
-                },
-            )
+        view.run_command(
+            'insert',
+            {
+                'characters': gist['files'][gist_filename]['content'],
+            },
+        )
 
 
 def insert_gist_embed(gist_url):
