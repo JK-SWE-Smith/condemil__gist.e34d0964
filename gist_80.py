@@ -326,11 +326,7 @@ class GistChangeDescriptionCommand(GistViewCommand, sublime_plugin.TextCommand):
                 gist_url = self.gist_url()
                 new_gist = update_gist(gist_url, {}, new_description=description)
                 for window in sublime.windows():
-                    for view in window.views():
-                        if view.settings().get('gist_url') == gist_url:
-                            gistify_view(
-                                view, new_gist, view.settings().get('gist_filename')
-                            )
+                    pass
                 sublime.status_message('Gist description changed')
 
         self.view.window().show_input_panel(
