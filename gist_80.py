@@ -352,12 +352,29 @@ class GistUpdateFileCommand(GistViewCommand, sublime_plugin.TextCommand):
 
 
 class GistDeleteFileCommand(GistViewCommand, sublime_plugin.TextCommand):
+
     @catch_errors
     def run(self, edit):
-        changes = {self.gist_filename(): None}
-        update_gist(self.gist_url(), changes)
-        ungistify_view(self.view)
-        sublime.status_message("Gist file deleted")
+        """TODO: Implement this function"""
+        filename = self.gist_filename()
+        gist_url = self.gist_url()
+
+        # To delete a file, set its content to None (null in JSON)
+        file_changes = {filename: None}
+        new_gist = update_gist(gist_url, file_changes)
+
+        # Get remaining files in the gist
+        remaining_files = list(new_gist['files'].keys())
+
+        if remaining_files:
+            # Switch to another file in the gist
+            new_filename = remaining_files[0]
+            gistify_view(self.view, new_gist, new_filename)
+            sublime.status_message('Gist file deleted')
+        else:
+            # No more files in gist, ungistify the view
+            ungistify_view(self.view)
+            sublime.status_message('Gist file deleted (no files remaining)')
 
 
 class GistDeleteCommand(GistViewCommand, sublime_plugin.TextCommand):
