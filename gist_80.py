@@ -320,6 +320,14 @@ class GistRenameFileCommand(GistViewCommand, sublime_plugin.TextCommand):
 
 class GistChangeDescriptionCommand(GistViewCommand, sublime_plugin.TextCommand):
     def run(self, edit):
+
+        self.view.window().show_input_panel(
+            'New Description:',
+            self.gist_description() or '',
+            on_gist_description,
+            None,
+            None,
+        )
         @catch_errors
         def on_gist_description(description):
             if description and description != self.gist_description():
@@ -332,14 +340,6 @@ class GistChangeDescriptionCommand(GistViewCommand, sublime_plugin.TextCommand):
                                 view, new_gist, view.settings().get('gist_filename')
                             )
                 sublime.status_message('Gist description changed')
-
-        self.view.window().show_input_panel(
-            'New Description:',
-            self.gist_description() or '',
-            on_gist_description,
-            None,
-            None,
-        )
 
 
 class GistUpdateFileCommand(GistViewCommand, sublime_plugin.TextCommand):
