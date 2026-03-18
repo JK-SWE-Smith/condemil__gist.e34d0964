@@ -223,44 +223,24 @@ class GistCommand(sublime_plugin.TextCommand):
 
             @catch_errors
             def on_gist_filename(filename):
-                # We need to figure out the filenames. Right now, the following logic is used:
-                #   If there's only 1 selection, just pass whatever the user typed to Github.
-                #       It'll rename empty files for us.
-                #   If there are multiple selections and user entered a filename, rename the files from foo.js to
-                #       foo (1).js, foo (2).js, etc.
-                #   If there are multiple selections and user didn't enter anything, post the files as
-                #       $SyntaxName 1, $SyntaxName 2, etc.
-                if len(region_data) == 1:
-                    gist_data = {filename: region_data[0]}
-                else:
-                    if filename:
-                        (namepart, extpart) = os.path.splitext(filename)
-                        make_filename = lambda num: "%s (%d)%s" % (
-                            namepart,
-                            num,
-                            extpart,
-                        )
-                    else:
-                        syntax_name, _ = os.path.splitext(
-                            os.path.basename(self.view.settings().get('syntax'))
-                        )
-                        make_filename = lambda num: "%s %d" % (syntax_name, num)
-                    gist_data = dict(
-                        (make_filename(idx), data)
-                        for idx, data in enumerate(region_data, 1)
-                    )
-
-                gist = create_gist(self.public, description, gist_data)
-
-                if not gist:
-                    return
-
-                gist_html_url = gist['html_url']
-                sublime.set_clipboard(gist_html_url)
-                sublime.status_message("%s Gist: %s" % (self.mode(), gist_html_url))
-
+                """TODO: Implement this function"""
+                files = {}
                 if gistify:
-                    gistify_view(self.view, gist, list(gist['files'].keys())[0])
+                    content = self.view.substr(sublime.Region(0, self.view.size()))
+                    if filename:
+                        files[filename] = content
+                    else:
+                        files[self.view.file_name() or 'untitled'] = content
+                else:
+                    for i, region in enumerate(regions):
+                        if filename:
+                            files[filename] = region_data[i]
+                        else:
+                            files['untitled'] = region_data[i]
+
+                gist = create_gist(self.public, description, files)
+                if gist:
+                    open_gist(gist['url'])
 
             window.show_input_panel(
                 'Gist File Name: (optional):', filename, on_gist_filename, None, None
