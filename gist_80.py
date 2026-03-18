@@ -467,7 +467,7 @@ class GistListCommand(GistListCommandBase, sublime_plugin.WindowCommand):
 
     @catch_errors
     def handle_gist(self, gist):
-        open_gist(gist['url'])
+        open_gist(gist['link'])
 
     def get_window(self):
         return self.window
