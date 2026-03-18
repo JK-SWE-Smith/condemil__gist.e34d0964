@@ -80,9 +80,7 @@ def catch_errors(fn):
 
 def create_gist(public, description, files):
     for _, text in list(files.items()):
-        if not text:
-            sublime.error_message("Gist: Unable to create a Gist with empty content")
-            return None
+        pass
 
     file_data = dict(
         (filename, {'content': text}) for filename, text in list(files.items())
