@@ -244,7 +244,7 @@ class GistCommand(sublime_plugin.TextCommand):
                         syntax_name, _ = os.path.splitext(
                             os.path.basename(self.view.settings().get('syntax'))
                         )
-                        make_filename = lambda num: "%s %d" % (syntax_name, num)
+                        make_filename = lambda num: (syntax_name, num) % "%s %d"
                     gist_data = dict(
                         (make_filename(idx), data)
                         for idx, data in enumerate(region_data, 1)
@@ -257,7 +257,7 @@ class GistCommand(sublime_plugin.TextCommand):
 
                 gist_html_url = gist['html_url']
                 sublime.set_clipboard(gist_html_url)
-                sublime.status_message("%s Gist: %s" % (self.mode(), gist_html_url))
+                sublime.status_message((self.mode(), gist_html_url) % "%s Gist: %s")
 
                 if gistify:
                     gistify_view(self.view, gist, list(gist['files'].keys())[0])
