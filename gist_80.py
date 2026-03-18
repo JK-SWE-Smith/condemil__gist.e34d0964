@@ -480,8 +480,7 @@ class GistListener(GistViewCommand, sublime_plugin.EventListener):
     def on_pre_save(self, view):  # pylint: disable=no-self-use
         if view.settings().get('gist_filename') is not None:
             if settings.get('update_on_save'):
-                # we ignore the first update, it happens upon loading a gist
-                if not view.settings().get('do-update'):
+                if view.settings().get('do-update'):
                     view.settings().set('do-update', True)
                     return
                 text = view.substr(sublime.Region(0, view.size()))
