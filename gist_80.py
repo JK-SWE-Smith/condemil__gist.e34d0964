@@ -297,7 +297,7 @@ class GistCopyUrl(GistViewCommand, sublime_plugin.TextCommand):
 
 class GistOpenBrowser(GistViewCommand, sublime_plugin.TextCommand):
     def run(self, edit):
-        webbrowser.open(self.gist_html_url())
+        webbrowser.open(self.gist_html_url)
 
 
 class GistRenameFileCommand(GistViewCommand, sublime_plugin.TextCommand):
