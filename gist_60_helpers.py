@@ -90,22 +90,54 @@ def gists_filter(all_gists, name_prefix=''):
 
 
 def set_syntax(view, file_data):
-    if "language" not in file_data:
-        return
-
-    language = file_data['language']
-
-    if language is None:
-        return
-
-    if language == 'C':
-        new_syntax = os.path.join('C++', "{0}.tmLanguage".format(language))
+    """Set the syntax for the view based on file data."""
+    # Get the filename from file_data
+    if isinstance(file_data, dict):
+        filename = file_data.get('filename', '')
     else:
-        new_syntax = os.path.join(language, "{0}.tmLanguage".format(language))
+        filename = file_data
 
-    new_syntax_path = os.path.join('Packages', new_syntax)
+    if not filename:
+        return
 
-    if os.name == 'nt':
-        new_syntax_path = new_syntax_path.replace('\\', '/')
+    # Map file extensions to Sublime Text syntax files
+    syntax_map = {
+        '.py': 'Python/Python.sublime-syntax',
+        '.js': 'JavaScript/JavaScript.sublime-syntax',
+        '.ts': 'TypeScript/TypeScript.sublime-syntax',
+        '.html': 'HTML/HTML.sublime-syntax',
+        '.css': 'CSS/CSS.sublime-syntax',
+        '.json': 'JSON/JSON.sublime-syntax',
+        '.xml': 'XML/XML.sublime-syntax',
+        '.yaml': 'YAML/YAML.sublime-syntax',
+        '.yml': 'YAML/YAML.sublime-syntax',
+        '.md': 'Markdown/Markdown.sublime-syntax',
+        '.rb': 'Ruby/Ruby.sublime-syntax',
+        '.php': 'PHP/PHP.sublime-syntax',
+        '.java': 'Java/Java.sublime-syntax',
+        '.c': 'C/C++.sublime-syntax',
+        '.cpp': 'C/C++.sublime-syntax',
+        '.h': 'C/C++.sublime-syntax',
+        '.go': 'Go/Go.sublime-syntax',
+        '.rs': 'Rust/Rust.sublime-syntax',
+        '.sh': 'ShellScript/Shell-Unix-Generic.sublime-syntax',
+        '.bash': 'ShellScript/Shell-Unix-Generic.sublime-syntax',
+        '.sql': 'SQL/SQL.sublime-syntax',
+        '.scala': 'Scala/Scala.sublime-syntax',
+        '.swift': 'Swift/Swift.sublime-syntax',
+        '.kt': 'Kotlin/Kotlin.sublime-syntax',
+        '.lua': 'Lua/Lua.sublime-syntax',
+        '.pl': 'Perl/Perl.sublime-syntax',
+        '.r': 'R/R.sublime-syntax',
+        '.tex': 'LaTeX/LaTeX.sublime-syntax',
+        '.groovy': 'Groovy/Groovy.sublime-syntax',
+        '.gradle': 'Groovy/Groovy.sublime-syntax',
+    }
 
-    view.set_syntax_file(new_syntax_path)
+    # Get the file extension
+    _, ext = os.path.splitext(filename)
+    ext = ext.lower()
+
+    # Set the syntax if we have a mapping
+    if ext in syntax_map:
+        view.set_syntax_file(syntax_map[ext])
