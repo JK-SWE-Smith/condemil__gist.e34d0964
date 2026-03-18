@@ -231,8 +231,6 @@ class GistCommand(sublime_plugin.TextCommand):
                 #   If there are multiple selections and user didn't enter anything, post the files as
                 #       $SyntaxName 1, $SyntaxName 2, etc.
                 if len(region_data) == 1:
-                    gist_data = {filename: region_data[0]}
-                else:
                     if filename:
                         (namepart, extpart) = os.path.splitext(filename)
                         make_filename = lambda num: "%s (%d)%s" % (
@@ -249,6 +247,8 @@ class GistCommand(sublime_plugin.TextCommand):
                         (make_filename(idx), data)
                         for idx, data in enumerate(region_data, 1)
                     )
+                else:
+                    gist_data = {filename: region_data[0]}
 
                 gist = create_gist(self.public, description, gist_data)
 
