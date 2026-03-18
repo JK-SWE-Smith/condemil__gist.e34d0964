@@ -525,24 +525,19 @@ class GistAddFileCommand(GistListCommandBase, sublime_plugin.TextCommand):
     """Adds file to existing gist"""
 
     def is_enabled(self):
-        # enable menu item only when file is not added to any gist yet (not a gistified view)
-        return self.view.settings().get('gist_url') is None
+        return self.view.settings().get("gist_url") is not None
 
     def handle_gist(self, gist):
         @catch_errors
         def on_filename(filename):
             if filename:
                 text = self.view.substr(sublime.Region(0, self.view.size()))
-                changes = {filename: {'content': text}}
-                new_gist = update_gist(gist['url'], changes)
-                gistify_view(self.view, new_gist, filename)
-                sublime.status_message("File added to Gist")
+                file_changes = {filename: {'content': text}}
+                update_gist(gist['url'], file_changes)
+                sublime.status_message("Gist file added")
 
-        filename = os.path.basename(
-            self.view.file_name() if self.view.file_name() else ''
-        )
         self.view.window().show_input_panel(
-            'File Name:', filename, on_filename, None, None
+            'New File Name:', '', on_filename, None, None
         )
 
     def get_window(self):
