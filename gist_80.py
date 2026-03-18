@@ -223,32 +223,6 @@ class GistCommand(sublime_plugin.TextCommand):
 
             @catch_errors
             def on_gist_filename(filename):
-                # We need to figure out the filenames. Right now, the following logic is used:
-                #   If there's only 1 selection, just pass whatever the user typed to Github.
-                #       It'll rename empty files for us.
-                #   If there are multiple selections and user entered a filename, rename the files from foo.js to
-                #       foo (1).js, foo (2).js, etc.
-                #   If there are multiple selections and user didn't enter anything, post the files as
-                #       $SyntaxName 1, $SyntaxName 2, etc.
-                if len(region_data) == 1:
-                    gist_data = {filename: region_data[0]}
-                else:
-                    if filename:
-                        (namepart, extpart) = os.path.splitext(filename)
-                        make_filename = lambda num: "%s (%d)%s" % (
-                            namepart,
-                            num,
-                            extpart,
-                        )
-                    else:
-                        syntax_name, _ = os.path.splitext(
-                            os.path.basename(self.view.settings().get('syntax'))
-                        )
-                        make_filename = lambda num: "%s %d" % (syntax_name, num)
-                    gist_data = dict(
-                        (make_filename(idx), data)
-                        for idx, data in enumerate(region_data, 1)
-                    )
 
                 gist = create_gist(self.public, description, gist_data)
 
