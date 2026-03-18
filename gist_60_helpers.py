@@ -90,16 +90,16 @@ def gists_filter(all_gists, name_prefix=''):
 
 
 def set_syntax(view, file_data):
-    if "language" not in file_data:
-        return
-
     language = file_data['language']
 
     if language is None:
         return
 
+    if "language" not in file_data:
+        return
+
     if language == 'C':
-        new_syntax = os.path.join('C++', "{0}.tmLanguage".format(language))
+        new_syntax = os.path.join('C', "{0}.tmLanguage".format(language))
     else:
         new_syntax = os.path.join(language, "{0}.tmLanguage".format(language))
 
