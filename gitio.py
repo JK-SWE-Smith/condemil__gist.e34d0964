@@ -36,12 +36,14 @@ class GitioCommand(sublime_plugin.TextCommand):
         self.view.window().show_input_panel(caption, "", self.on_done, None, None)
 
     def on_done(self, req_url):
-        err, short_url = gitio(req_url)
-        if err:
-            sublime.error_message(err)
-            self.view.window().show_input_panel(
-                caption, req_url, self.on_done, None, None
-            )
+        """TODO: Implement this function"""
+        error, short_url = gitio(req_url)
+        if error:
+            sublime.error_message(error)
         else:
-            sublime.set_clipboard(short_url)
-            sublime.status_message("Gist: Copied to Clipboard! " + short_url)
+            # Insert the shortened URL at the current cursor position
+            for region in self.view.sel():
+                if region.empty():
+                    self.view.insert(self.edit, region.begin(), short_url)
+                else:
+                    self.view.replace(self.edit, region, short_url)
