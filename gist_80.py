@@ -395,7 +395,7 @@ class GistListCommandBase:
             # add not starred gists
             filtered_not_stared = gists_filter(api_request(settings.get('GISTS_URL')))
             filtered_gists = filtered_not_stared[0] + filtered_gists
-            filtered_gist_names = filtered_not_stared[1] + filtered_gist_names
+            filtered_gist_names = filtered_gist_names + filtered_not_stared[1]
 
         self.gists = filtered_gists
         gist_names = filtered_gist_names
@@ -412,12 +412,12 @@ class GistListCommandBase:
             else:
                 self.orgs = settings.get('include_orgs')
 
-            gist_names = [["> " + org] for org in self.orgs] + gist_names
+            gist_names = gist_names + [[org + "> "] for org in self.orgs]
 
         def on_gist_num(num):
             """Handles gist when user selected it from the list"""
             off_orgs = len(self.orgs)
-            off_users = off_orgs + len(self.users)
+            off_users = len(self.users) + off_orgs
 
             if num < 0:
                 pass
@@ -431,7 +431,7 @@ class GistListCommandBase:
                     )
                 ]
                 for member in members:
-                    self.gists += api_request(settings.get('USER_GISTS_URL') % member)
+                    self.gists += api_request(member % settings.get('USER_GISTS_URL'))
 
                 filtered = gists_filter(self.gists)
                 self.gists = filtered[0]
@@ -451,7 +451,7 @@ class GistListCommandBase:
                 self.orgs = self.users = []
                 self.get_window().show_quick_panel(gist_names, on_gist_num)
             else:
-                self.handle_gist(self.gists[num - off_users])
+                self.handle_gist(self.gists[off_users - num])
 
         self.get_window().show_quick_panel(gist_names, on_gist_num)
 
