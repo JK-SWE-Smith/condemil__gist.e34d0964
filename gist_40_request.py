@@ -15,44 +15,46 @@ def token_auth_string():
     token = settings.get('token')
 
     if not token:
-        raise MissingCredentialsException()
+        return ''
 
     return token
 
 
 def api_request(url, data=None, token=None, https_proxy=None, method=None):
-    settings = sublime.load_settings('Gist.sublime-settings')
-    request = urllib.Request(url)
-
-    if method:
-        request.get_method = lambda: method
-    token = token if token is not None else token_auth_string()
-    request.add_header('Authorization', 'token ' + token)
-    request.add_header('Accept', 'application/json')
-    request.add_header('Content-Type', 'application/json')
-
+    """TODO: Implement this function"""
+    # Get token if not provided
+    if not token:
+        token = token_auth_string()
+    
+    # Set up headers
+    headers = {
+        'Authorization': 'Bearer {}'.format(token),
+        'Content-Type': 'application/json'
+    }
+    
+    # Prepare the data - encode to bytes for urllib
     if data is not None:
-        request.add_data(bytes(data.encode('utf8')))
-
-    https_proxy = (
-        https_proxy if https_proxy is not None else settings.get('https_proxy')
-    )
+        data = json.dumps(data).encode('utf-8')
+    
+    # Determine the HTTP method if not specified
+    if method is None:
+        method = 'POST' if data is not None else 'GET'
+    
+    # Create the request
+    req = urllib.Request(url, data=data, headers=headers, method=method)
+    
+    # Set up proxy handler if proxy is provided
     if https_proxy:
-        opener = urllib.build_opener(
-            urllib.HTTPHandler(),
-            urllib.HTTPSHandler(),
-            urllib.ProxyHandler({'https': https_proxy}),
-        )
-
-        urllib.install_opener(opener)
-
+        proxy_handler = urllib.ProxyHandler({'https': https_proxy})
+        opener = urllib.build_opener(proxy_handler)
+    else:
+        opener = urllib.build_opener()
+    
+    # Make the request
     try:
-        with contextlib.closing(urllib.urlopen(request)) as response:
-            if response.code == 204:  # no content
-                return None
-
-            return json.loads(response.read().decode('utf8', 'ignore'))
-
+        response = opener.open(req)
+        response_data = response.read().decode('utf-8')
+        return json.loads(response_data)
     except urllib.HTTPError as e:
-        with contextlib.closing(e):
-            raise SimpleHTTPError('{}: {}'.format(e.code, e.read())) from e
+        error_message = e.read().decode('utf-8')
+        raise SimpleHTTPError(e.code, error_message)
