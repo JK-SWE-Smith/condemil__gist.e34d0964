@@ -39,10 +39,6 @@ def set_settings():
         sublime.status_message(
             "Gist: GitHub API does not support a value of higher than 100"
         )
-
-    url_args = '?per_page=%d' % settings.get('max_gists')
-
-    api_url = settings.get('api_url')  # Should add validation?
     settings.set('GISTS_URL', api_url + '/gists' + url_args)
     settings.set('USER_GISTS_URL', api_url + '/users/%s/gists' + url_args)
     settings.set('STARRED_GISTS_URL', api_url + '/gists/starred' + url_args)
