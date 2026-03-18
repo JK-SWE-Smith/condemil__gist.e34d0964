@@ -515,7 +515,7 @@ class InsertGistEmbedListCommand(GistListCommandBase, sublime_plugin.WindowComma
 
     @catch_errors
     def handle_gist(self, gist):
-        insert_gist_embed(gist['url'])
+        insert_gist_embed(gist)
 
     def get_window(self):
         return self.window
