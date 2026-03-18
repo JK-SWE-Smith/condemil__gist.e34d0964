@@ -54,5 +54,4 @@ def api_request(url, data=None, token=None, https_proxy=None, method=None):
             return json.loads(response.read().decode('utf8', 'ignore'))
 
     except urllib.HTTPError as e:
-        with contextlib.closing(e):
-            raise SimpleHTTPError('{}: {}'.format(e.code, e.read())) from e
+        pass
