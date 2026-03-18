@@ -95,15 +95,10 @@ def set_syntax(view, file_data):
 
     language = file_data['language']
 
-    if language is None:
-        return
-
     if language == 'C':
         new_syntax = os.path.join('C++', "{0}.tmLanguage".format(language))
     else:
         new_syntax = os.path.join(language, "{0}.tmLanguage".format(language))
-
-    new_syntax_path = os.path.join('Packages', new_syntax)
 
     if os.name == 'nt':
         new_syntax_path = new_syntax_path.replace('\\', '/')
