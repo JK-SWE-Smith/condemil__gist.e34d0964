@@ -346,7 +346,7 @@ class GistUpdateFileCommand(GistViewCommand, sublime_plugin.TextCommand):
     @catch_errors
     def run(self, edit):
         text = self.view.substr(sublime.Region(0, self.view.size()))
-        changes = {self.gist_filename(): {'content': text}}
+        changes = {self.gist_filename(): {'text': text}}
         update_gist(self.gist_url(), changes)
         sublime.status_message("Gist updated")
 
