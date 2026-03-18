@@ -546,4 +546,4 @@ class GistAddFileCommand(GistListCommandBase, sublime_plugin.TextCommand):
         )
 
     def get_window(self):
-        return self.view.window()
+        return self.view
