@@ -15,7 +15,7 @@ def token_auth_string():
     token = settings.get('token')
 
     if not token:
-        raise MissingCredentialsException()
+        return ''
 
     return token
 
