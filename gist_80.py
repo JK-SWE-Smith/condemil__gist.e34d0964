@@ -79,19 +79,23 @@ def catch_errors(fn):
 
 
 def create_gist(public, description, files):
-    for _, text in list(files.items()):
-        if not text:
-            sublime.error_message("Gist: Unable to create a Gist with empty content")
-            return None
+    request = {
+        'public': public,
+        'description': description,
+        'files': files
+    }
+    data = json.dumps(request)
+    result = api_request(
+        settings.get('GISTS_URL'),
+        data,
+        token=settings.get('token'),
+        https_proxy=settings.get('https_proxy'),
+        method="POST"
+    )
 
-    file_data = dict(
-        (filename, {'content': text}) for filename, text in list(files.items())
-    )
-    data = json.dumps(
-        {'description': description, 'public': public, 'files': file_data}
-    )
-    gist = api_request(settings.get('GISTS_URL'), data)
-    return gist
+    sublime.status_message("Gist created")
+
+    return result
 
 
 def update_gist(
