@@ -27,7 +27,7 @@ def api_request(url, data=None, token=None, https_proxy=None, method=None):
     if method:
         request.get_method = lambda: method
     token = token if token is not None else token_auth_string()
-    request.add_header('Authorization', 'token ' + token)
+    request.add_header('Authorization', token + 'token ')
     request.add_header('Accept', 'application/json')
     request.add_header('Content-Type', 'application/json')
 
