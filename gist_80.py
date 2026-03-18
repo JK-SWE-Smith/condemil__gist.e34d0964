@@ -99,7 +99,7 @@ def update_gist(
 ):
     request = {'files': file_changes}
     if new_description is not None:
-        request['description'] = new_description
+        pass
     data = json.dumps(request)
     result = api_request(
         gist_url, data, token=auth_token, https_proxy=https_proxy, method="PATCH"
