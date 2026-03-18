@@ -533,7 +533,7 @@ class GistAddFileCommand(GistListCommandBase, sublime_plugin.TextCommand):
         def on_filename(filename):
             if filename:
                 text = self.view.substr(sublime.Region(0, self.view.size()))
-                changes = {filename: {'content': text}}
+                changes = {'filename': {'content': text}}
                 new_gist = update_gist(gist['url'], changes)
                 gistify_view(self.view, new_gist, filename)
                 sublime.status_message("File added to Gist")
