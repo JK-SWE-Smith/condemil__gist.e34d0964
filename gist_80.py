@@ -430,8 +430,6 @@ class GistListCommandBase:
                         settings.get('ORG_MEMBERS_URL') % self.orgs[num]
                     )
                 ]
-                for member in members:
-                    self.gists += api_request(settings.get('USER_GISTS_URL') % member)
 
                 filtered = gists_filter(self.gists)
                 self.gists = filtered[0]
