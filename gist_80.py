@@ -302,19 +302,30 @@ class GistOpenBrowser(GistViewCommand, sublime_plugin.TextCommand):
 
 class GistRenameFileCommand(GistViewCommand, sublime_plugin.TextCommand):
     def run(self, edit):
-        old_filename = self.gist_filename()
-
         @catch_errors
-        def on_filename(filename):
-            if filename and filename != old_filename:
+        def on_new_filename(new_filename):
+            if new_filename and new_filename != self.gist_filename():
+                gist_url = self.gist_url()
+                old_filename = self.gist_filename()
                 text = self.view.substr(sublime.Region(0, self.view.size()))
-                file_changes = {old_filename: {'filename': filename, 'content': text}}
-                new_gist = update_gist(self.gist_url(), file_changes)
-                gistify_view(self.view, new_gist, filename)
+                file_changes = {
+                    old_filename: None,
+                    new_filename: {'content': text}
+                }
+                new_gist = update_gist(gist_url, file_changes)
+                for window in sublime.windows():
+                    for view in window.views():
+                        if view.settings().get('gist_url') == gist_url:
+                            if view.settings().get('gist_filename') == old_filename:
+                                gistify_view(view, new_gist, new_filename)
                 sublime.status_message('Gist file renamed')
 
         self.view.window().show_input_panel(
-            'New File Name:', old_filename, on_filename, None, None
+            'New Filename:',
+            self.gist_filename() or '',
+            on_new_filename,
+            None,
+            None,
         )
 
 
