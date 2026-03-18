@@ -518,7 +518,8 @@ class InsertGistEmbedListCommand(GistListCommandBase, sublime_plugin.WindowComma
         insert_gist_embed(gist['url'])
 
     def get_window(self):
-        return self.window
+        """TODO: Implement this function"""
+        pass
 
 
 class GistAddFileCommand(GistListCommandBase, sublime_plugin.TextCommand):
