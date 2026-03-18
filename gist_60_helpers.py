@@ -31,17 +31,18 @@ def ungistify_view(view):
 
 
 def gist_title(gist):
-    settings = sublime.load_settings('Gist.sublime-settings')
-    description = gist.get('description')
-
-    if description and settings.get('prefer_filename') is False:
-        title = description
+    """TODO: Implement this function"""
+    # Get the description, or use the first filename if no description
+    if gist.get('description'):
+        title = gist['description']
     else:
-        title = list(gist['files'].keys())[0]
-
-    if settings.get('show_authors'):
-        return [title, gist.get('owner').get('login')]
-
+        # Get the first file name from the files dictionary
+        files = gist.get('files', {})
+        if files:
+            title = list(files.keys())[0]
+        else:
+            title = ''
+    
     return [title]
 
 
