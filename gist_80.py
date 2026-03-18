@@ -259,9 +259,6 @@ class GistCommand(sublime_plugin.TextCommand):
                 sublime.set_clipboard(gist_html_url)
                 sublime.status_message("%s Gist: %s" % (self.mode(), gist_html_url))
 
-                if gistify:
-                    gistify_view(self.view, gist, list(gist['files'].keys())[0])
-
             window.show_input_panel(
                 'Gist File Name: (optional):', filename, on_gist_filename, None, None
             )
